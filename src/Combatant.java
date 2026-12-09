@@ -1,0 +1,118 @@
+import java.lang.Math;
+import java.util.Random;
+import java.util.ArrayList;
+
+public abstract class Combatant {
+	//attributes
+	private String name;
+	private int maxHP, maxMP, HP, MP, damage;
+	private ArrayList<Skill> skills = new ArrayList<Skill>();
+	private static final Random rng = new Random();
+	
+	//constructor
+	protected Combatant(String name, int maxHP, int maxMP, int damage) {
+		setName(name);
+		this.maxHP = maxHP;
+		this.HP = maxHP;
+		this.maxMP = maxMP;
+		this.MP = maxMP;
+		this.damage = damage;
+	}
+
+	//getter / setter
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		if (name == null || name.isBlank()) {
+			throw new IllegalArgumentException("Name cannot be blank.");
+		}
+		this.name = name;
+	}
+
+	public int getMaxHP() {
+		return maxHP;
+	}
+
+	public void setMaxHP(int maxHP) {
+		this.maxHP = maxHP;
+		}
+	
+	public int getHP() {
+		 return HP;
+	 }
+	 
+	public void setHP(int HP) {
+		 this.HP = HP;
+	 }
+
+	public int getMaxMP() {
+		return maxMP;
+	}
+
+	public void setMaxMP(int maxMP) {
+		this.maxMP = maxMP;
+	}
+	
+	public int getMP() {
+		return MP;
+	}
+	
+	public void setMP(int MP) {
+		this.MP = MP;
+	}
+	
+	public ArrayList<Skill> getSkills() {
+		return skills;
+	}
+	
+	public void addSkill(Skill s) {
+		skills.add(s);
+	}
+	
+	//toString
+	@Override
+	public String toString() {
+		return getClass().getSimpleName() + " [name= " + name + ", maxHP = " + maxHP + ", maxMP = "  + maxMP + "]";
+	}
+	
+	//other methods
+	public void attack(Combatant target) {
+		System.out.printf("\n%s attacked!", getName());
+		target.takeDMG((int) Math.round((damage * rng.nextDouble(0.8, Math.nextUp(1.5)))));
+	}
+	
+	public void takeDMG(int damage) {
+		HP = Math.max(0, HP - damage);
+		System.out.printf("\n%s took %d damage!", getName(), damage);
+	}
+	
+	public void healHP(int amount) {
+		int cap = (int) (getMaxHP() * 1.2);
+		int healed = Math.min(amount, cap - getHP());
+		if (healed <= 0) {
+			System.out.printf("\n%s reached maxed HP overheal.", getName());
+		}
+		else {
+			setHP(getHP() + healed);
+			System.out.printf("\n%s healed for %d HP", getName(), healed);
+		}
+	}
+	
+	public void healMP(int amount) {
+		int cap = (int) (getMaxMP() * 1.2);
+		int healed = Math.min(amount,  cap - getMP());
+		if (healed <= 0) {
+			System.out.printf("\n%s reached maxed MP overheal.", getName());
+		}
+		else {
+			setMP(getMP() + healed);
+			System.out.printf("\n%s regenerated %d MP", getName(), healed);
+		}
+	}
+	
+	public boolean isAlive() {
+		return getHP() > 0;
+	}
+}
