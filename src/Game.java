@@ -4,6 +4,12 @@ import java.util.List;
 import java.util.Random;
 
 public class Game {
+	
+	//Weapons
+	public static Weapons Sword = new Weapons("Iron Sword", 10, 3);
+	public static Weapons Axe = new Weapons("Steel Axe", 15, 4);
+	public static Weapons Bow = new Weapons("Long Bow", 12, 5);
+
 	public static void main(String[] args) {
 		Scanner input = new Scanner(System.in);
 		String userIN;
@@ -13,7 +19,10 @@ public class Game {
 		boolean loop = true;
 		Player p1 = null;
 		Random rng = new Random();
+		
+		
 
+		
 		while(running) {
 			//creating player character
 			while(p1 == null) {
@@ -47,8 +56,8 @@ public class Game {
 					loop = true;
 					while(loop) {
 						System.out.println("\nIt's now your turn.");
-						System.out.println("\n1. Attack 2. Skills 3. Items 4. Escape");
-						System.out.print("Enter action (1-4): ");
+						System.out.println("\n1. Attack 2. Skills 3. Items 4. Escape 6. Shop");
+						System.out.print("Enter action (1-6): ");
 						userIN = input.next();
 						switch (userIN) {
 							case "1":
@@ -106,6 +115,8 @@ public class Game {
 								System.out.print("\nYou did nothing.");
 								loop = false;
 								break;
+							case "6":
+								Shop.openShop(p1, input);
 							default:
 								System.out.print("\nEnter a valid selection.");
 								break;
@@ -126,6 +137,9 @@ public class Game {
 						p1.healHP(rng.nextInt(1,11));
 						p1.healMP(rng.nextInt(1,11));
 						p1.pickUp(e1.dropLoot());
+						int droppedGold = rng.nextInt(1, 6);
+						Gold.goldAmount += droppedGold;
+						System.out.printf("\n%s dropped %d gold!", e1.getName(), droppedGold);
 						break;
 					}	
 					

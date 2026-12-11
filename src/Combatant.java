@@ -3,13 +3,11 @@ import java.util.Random;
 import java.util.ArrayList;
 
 public abstract class Combatant {
-	//attributes
 	private String name;
 	private int maxHP, maxMP, HP, MP, damage;
 	private ArrayList<Skill> skills = new ArrayList<Skill>();
 	private static final Random rng = new Random();
 	
-	//constructor
 	protected Combatant(String name, int maxHP, int maxMP, int damage) {
 		setName(name);
 		this.maxHP = maxHP;
@@ -19,7 +17,6 @@ public abstract class Combatant {
 		this.damage = damage;
 	}
 
-	//getter / setter
 	public String getName() {
 		return name;
 	}
@@ -37,15 +34,15 @@ public abstract class Combatant {
 
 	public void setMaxHP(int maxHP) {
 		this.maxHP = maxHP;
-		}
+	}
 	
 	public int getHP() {
-		 return HP;
-	 }
+		return HP;
+	}
 	 
 	public void setHP(int HP) {
-		 this.HP = HP;
-	 }
+		this.HP = HP;
+	}
 
 	public int getMaxMP() {
 		return maxMP;
@@ -71,16 +68,18 @@ public abstract class Combatant {
 		skills.add(s);
 	}
 	
-	//toString
+	public int getDamage() {
+		return damage;
+	}
+
 	@Override
 	public String toString() {
 		return getClass().getSimpleName() + " [name= " + name + ", maxHP = " + maxHP + ", maxMP = "  + maxMP + "]";
 	}
 	
-	//other methods
 	public void attack(Combatant target) {
 		System.out.printf("\n%s attacked!", getName());
-		target.takeDMG((int) Math.round((damage * rng.nextDouble(0.8, Math.nextUp(1.5)))));
+		target.takeDMG((int) Math.round((getDamage() * rng.nextDouble(0.8, Math.nextUp(1.5)))));
 	}
 	
 	public void takeDMG(int damage) {
