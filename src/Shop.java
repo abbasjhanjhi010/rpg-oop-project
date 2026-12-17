@@ -8,9 +8,14 @@ public class Shop {
 
     public static void openShop(Player p1, Scanner input) {
         Random rng = new Random();
-        int weaponRng = rng.nextInt(3);
+        // abbas start
+        // each visit offers one random melee weapon and one random ranged weapon
+        Weapons[] meleeStk = { Game.Sword, Game.Axe };
+        Weapons[] rangedStk = { Game.Bow, Game.Crossbow };
+        Weapons meleeOffer = meleeStk[rng.nextInt(meleeStk.length)];
+        Weapons rangedOffer = rangedStk[rng.nextInt(rangedStk.length)];
+        // abbas end
         int potionRng = rng.nextInt(2);
-        int weaponPrice = 0;
         int potionPrice = 0;
 
         while (true) {
@@ -18,44 +23,36 @@ public class Shop {
             System.out.println("Welcome to the Shop! (Gold: " + Gold.goldAmount + ")");
             System.out.println("--------------------------------------");
 
-            if (weaponRng == 0) {
-                System.out.println("1. " + Game.Sword.getWeaponName() + " - Power: " + Game.Sword.getWeaponPower() + " - Price: " + Game.Sword.getWeaponPrice());
-                weaponPrice = Game.Sword.getWeaponPrice();
-            } else if (weaponRng == 1) {
-                System.out.println("1. " + Game.Axe.getWeaponName() + " - Power: " + Game.Axe.getWeaponPower() + " - Price: " + Game.Axe.getWeaponPrice());
-                weaponPrice = Game.Axe.getWeaponPrice();
-            } else if (weaponRng == 2) {
-                System.out.println("1. " + Game.Bow.getWeaponName() + " - Power: " + Game.Bow.getWeaponPower() + " - Price: " + Game.Bow.getWeaponPrice());
-                weaponPrice = Game.Bow.getWeaponPrice();
-            }
+            // abbas start
+            System.out.println("1. " + meleeOffer.getWeaponName() + " (Melee) - Power: " + meleeOffer.getWeaponPower() + " - Price: " + meleeOffer.getWeaponPrice());
+            System.out.println("2. " + rangedOffer.getWeaponName() + " (Ranged) - Power: " + rangedOffer.getWeaponPower() + " - Price: " + rangedOffer.getWeaponPrice());
+            // abbas end
 
+            // abbas start
             if (potionRng == 0) {
-                System.out.println("2. " + manaPotion.getName() + " - Price: " + manaPotion.getPrice());
+                System.out.println("3. " + manaPotion.getName() + " - Price: " + manaPotion.getPrice());
                 potionPrice = manaPotion.getPrice();
             } else if (potionRng == 1) {
-                System.out.println("2. " + healthPotion.getName() + " - Price: " + healthPotion.getPrice());
+                System.out.println("3. " + healthPotion.getName() + " - Price: " + healthPotion.getPrice());
                 potionPrice = healthPotion.getPrice();
             }
 
-            System.out.println("3. Sell Item");
-            System.out.println("4. Exit Shop");
-            System.out.print("Enter your choice (1-4): ");
+            System.out.println("4. Sell Item");
+            System.out.println("5. Exit Shop");
+            System.out.print("Enter your choice (1-5): ");
+            // abbas end
 
             if (input.hasNextInt()) {
                 int choice = input.nextInt();
                 input.nextLine();
 
+                // abbas start
                 if (choice == 1) {
-                    if (Gold.goldAmount >= weaponPrice) {
-                        Gold.goldAmount -= weaponPrice;
-                        if (weaponRng == 0) p1.setWeapon(Game.Sword);
-                        else if (weaponRng == 1) p1.setWeapon(Game.Axe);
-                        else p1.setWeapon(Game.Bow);
-                        System.out.println("Weapon equipped!\n");
-                    } else {
-                        System.out.println("Not enough gold.\n");
-                    }
+                    buyWeapon(p1, meleeOffer);
                 } else if (choice == 2) {
+                    buyWeapon(p1, rangedOffer);
+                } else if (choice == 3) {
+                // abbas end
                     if (Gold.goldAmount >= potionPrice) {
                         Item potion;
                         if (potionRng == 0) {
@@ -73,7 +70,9 @@ public class Shop {
                     } else {
                         System.out.println("Not enough gold.\n");
                     }
-                } else if (choice == 3) {
+                // abbas start
+                } else if (choice == 4) {
+                // abbas end
                     Inventory inv = p1.getInventory();
                     while (true) {
                         if (inv.invEmpty()) {
@@ -107,11 +106,15 @@ public class Shop {
                             input.nextLine();
                         }
                     }
-                } else if (choice == 4) {
+                // abbas start
+                } else if (choice == 5) {
+                // abbas end
                     System.out.println("Exiting shop...\n");
                     break;
                 } else {
-                    System.out.println("Enter 1-4.\n");
+                    // abbas start
+                    System.out.println("Enter 1-5.\n");
+                    // abbas end
                 }
             } else {
                 System.out.println("Enter a number.\n");
@@ -119,4 +122,20 @@ public class Shop {
             }
         }
     }
+
+    // abbas start
+    private static void buyWeapon(Player p1, Weapons weapon) {
+        if (Gold.goldAmount < weapon.getWeaponPrice()) {
+            System.out.println("Not enough gold.\n");
+            return;
+        }
+        Gold.goldAmount -= weapon.getWeaponPrice();
+        p1.setWeapon(weapon);
+        if (weapon.isRanged()) {
+            System.out.println("Ranged weapon equipped! Use 7. Shoot in battle.\n");
+        } else {
+            System.out.println("Weapon equipped!\n");
+        }
+    }
+    // abbas end
 }

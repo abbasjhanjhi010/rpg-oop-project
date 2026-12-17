@@ -77,10 +77,17 @@ public abstract class Combatant {
 		return getClass().getSimpleName() + " [name= " + name + ", maxHP = " + maxHP + ", maxMP = "  + maxMP + "]";
 	}
 	
+	// abbas start
+	// Applies the usual random variation (0.8x - 1.5x) to a base damage value.
+	protected int rollDamage(int baseDamage) {
+		return (int) Math.round(baseDamage * rng.nextDouble(0.8, Math.nextUp(1.5)));
+	}
+
 	public void attack(Combatant target) {
 		System.out.printf("\n%s attacked!", getName());
-		target.takeDMG((int) Math.round((getDamage() * rng.nextDouble(0.8, Math.nextUp(1.5)))));
+		target.takeDMG(rollDamage(getDamage()));
 	}
+	// abbas end
 	
 	public void takeDMG(int damage) {
 		HP = Math.max(0, HP - damage);
@@ -114,4 +121,4 @@ public abstract class Combatant {
 	public boolean isAlive() {
 		return getHP() > 0;
 	}
-}
+}

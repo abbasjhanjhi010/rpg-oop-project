@@ -33,4 +33,11 @@ public class Weapons {
         this.weaponPrice = weaponPrice;
     }
 
+    // abbas start
+    // Plain weapons (sword, axe) are melee. Ranged overrides this to return true.
+    public boolean isRanged() {
+        return false;
+    }
+    // abbas end
+
 }
