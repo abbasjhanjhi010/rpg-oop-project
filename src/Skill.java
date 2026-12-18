@@ -4,15 +4,13 @@ public abstract class Skill {
 	//attributes
 	private String name;
 	private int cost, power;
-	private boolean heal;
 	private static final Random rng = new Random();
 	
 	//constructor
-	public Skill(String name, int cost, int power, boolean heal) {
+	public Skill(String name, int cost, int power) {
 		this.name = name;
 		this.cost = cost;
 		this.power = power;
-		this.heal = heal;
 	}
 
 	//getter / setter
@@ -39,14 +37,6 @@ public abstract class Skill {
 	public void setPower(int power) {
 		this.power = power;
 	}
-
-	public boolean getHeal() {
-		return heal;
-	}
-	
-	public void setHeal(boolean heal) {
-		this.heal = heal;
-	}
 	
 	//toString
 	@Override
@@ -55,16 +45,21 @@ public abstract class Skill {
 	}
 
 	//other methods
+	public boolean isOffensive() {
+		return true;
+	}
+	
+	protected int roll(Combatant user) {
+		return (int) Math.round((power * user.skillMulti() * rng.nextDouble(0.8, Math.nextUp(1.5))));
+	}
+	
 	public void use(Combatant user, Combatant target) {
 		user.setMP(user.getMP() - cost);
-		System.out.printf("\n%s cast %s!", user.getName(), getName());			
-		if (!heal) {
-			target.takeDMG((int) Math.round((power * rng.nextDouble(0.8, Math.nextUp(1.5)))));
-		}
-		else {
-			user.healHP(power);
-		}
+		System.out.printf("\n%s cast %s!", user.getName(), getName());
+		skillEffect(user, target);
 	}
+	
+	protected abstract void skillEffect(Combatant user, Combatant target);
 	
 	public boolean canCast(Combatant user) {
 		if (getCost() > user.getMP()) {

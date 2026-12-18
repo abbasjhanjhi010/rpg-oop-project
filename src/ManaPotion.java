@@ -8,7 +8,7 @@ public class ManaPotion extends Item {
 	}
 
 	@Override
-	public void use(Combatant user) {
+	public void use(Player user) {
 		System.out.printf("\n%s used %s", user.getName(), getName());
 		user.healMP(AMOUNT);
 	}

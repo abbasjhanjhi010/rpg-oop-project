@@ -1,4 +1,7 @@
+//currently the diff multiplier only affects boss spawn rates and enemy damage, chance it if you want
+
 import java.util.Random;
+import java.lang.Math;
 
 public class Enemy extends Combatant {
 	
@@ -15,7 +18,70 @@ public class Enemy extends Combatant {
 		this.dropChance = dropChance;
 	}
 	
-	public static Enemy spawn() {
+	protected int fleeChance() {
+		return 5;
+	}
+	
+	protected double fleeThreshold() {
+		return 0.3;
+	}
+	
+	public void takeTurn(Player target) {
+		attack(target);
+	}
+	
+	public boolean fleeCheck() {
+		if (this.getHP() <= this.getMaxHP() * fleeThreshold()) {
+			if (fleeChance() < rng.nextInt(10)) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	public boolean isBossFight() {
+		return false;
+	}
+	
+	public String spawnIntro() {
+		return String.format("\n\nYou encountered a %s!", getName());
+	}
+	
+	public String getPhaseHint() {
+		return null;
+	}
+	
+	public String escapeBlockedMessage() {
+		return null;
+	}
+	
+	public String skillBlockedMessage(Skill skill) {
+		return null;
+	}
+	
+	public String shootBlockedMessage() {
+		return null;
+	}
+	
+	//checks whether player can use melee attack, overridden in Goblin King
+	public void checkMeleeAtk(Player player) {}
+	
+	private static boolean spawnBoss(int wins) {
+		int bossSpawnCap = 40 + (10 * getDifficulty());
+		int bossSpawnDiff = Math.round(10 + wins * getDifficulty());
+		int chance = Math.min(bossSpawnCap, bossSpawnDiff);
+		if ((wins > 4) && (chance > rng.nextInt(100))) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
+	
+	public static Enemy spawn(int wins) {
+		if (spawnBoss(wins)) {
+			return new GoblinKing();
+		}
 		int roll = rng.nextInt(100);
 		if (roll < 35) {
 			return new Goblin();

@@ -3,6 +3,7 @@ import java.util.Random;
 import java.util.ArrayList;
 
 public abstract class Combatant {
+	private static int difficulty;
 	private String name;
 	private int maxHP, maxMP, HP, MP, damage;
 	private ArrayList<Skill> skills = new ArrayList<Skill>();
@@ -15,6 +16,13 @@ public abstract class Combatant {
 		this.maxMP = maxMP;
 		this.MP = maxMP;
 		this.damage = damage;
+	}
+	public static int getDifficulty() {
+		return difficulty;
+	}
+	
+	public static void setDifficulty(int diff) {
+		difficulty = diff;
 	}
 
 	public String getName() {
@@ -80,7 +88,7 @@ public abstract class Combatant {
 	// abbas start
 	// Applies the usual random variation (0.8x - 1.5x) to a base damage value.
 	protected int rollDamage(int baseDamage) {
-		return (int) Math.round(baseDamage * rng.nextDouble(0.8, Math.nextUp(1.5)));
+		return (int) Math.round(baseDamage * defMulti() * rng.nextDouble(0.8, Math.nextUp(1.5)));
 	}
 
 	public void attack(Combatant target) {
@@ -88,6 +96,14 @@ public abstract class Combatant {
 		target.takeDMG(rollDamage(getDamage()));
 	}
 	// abbas end
+	
+	public double skillMulti() {
+		return 1.0;
+	}
+	
+	public double defMulti() {
+		return 1.0;
+	}
 	
 	public void takeDMG(int damage) {
 		HP = Math.max(0, HP - damage);
@@ -121,4 +137,4 @@ public abstract class Combatant {
 	public boolean isAlive() {
 		return getHP() > 0;
 	}
-}
+}

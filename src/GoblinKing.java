@@ -18,10 +18,10 @@ public class GoblinKing extends Enemy {
 	public boolean rangedPhase() {
 		return getHP() * 2 > getMaxHP();
 	}
-
+	@Override
 	public String getPhaseHint() {
 		if (rangedPhase()) {
-			return "PHASE 1: The King keeps his distance. SHOOT him (7) - rushing in will hurt!";
+			return "PHASE 1: The King keeps his distance. SHOOT him (5) - rushing in will hurt!";
 		}
 		return "PHASE 2: The King is on top of you. Too close to shoot - strike him with Attack (1).";
 	}
@@ -47,5 +47,69 @@ public class GoblinKing extends Enemy {
 					+ "\nHe is too close to shoot now. Strike him with Attack (1)!");
 		}
 	}
-}
 // abbas end
+
+	//overrides Goblin King specific methods
+	@Override
+	public boolean isBossFight() {
+		return true;
+	}
+
+	@Override
+	public String spawnIntro() {
+		return "\n\n*** The Goblin King blocks your path! ***"
+				+ "\nPhase 1: he keeps his distance. Closing in hurts - use a ranged weapon (5. Shoot)."
+				+ "\nPhase 2: at half health he charges you. He is too close to shoot - fight with Attack."
+				+ "\nThere is no escape, and magic can't hurt him. Visit the shop (4) if you need gear.";
+	}
+
+	@Override
+	public String escapeBlockedMessage() {
+		return "\nThere is no escape from the Goblin King!";
+	}
+
+	@Override
+	public String skillBlockedMessage(Skill skill) {
+		if (skill.isOffensive()) {
+			return "\nThe Goblin King's aura snuffs out your spell! Use your weapons.";
+		}
+		return null;
+	}
+
+	@Override
+	public String shootBlockedMessage() {
+		if (rangedPhase()) {
+			return null;
+		}
+		return "\nThe Goblin King is too close to shoot! Fight him with Attack.";
+	}
+
+	@Override
+	public void checkMeleeAtk(Player player) {
+		if (rangedPhase()) {
+			closeCombatWrath(player);
+		}
+	}
+
+	@Override
+	public void takeTurn(Player target) {
+		java.util.ArrayList<Skill> skills = getSkills();
+		if (!skills.isEmpty() && new java.util.Random().nextInt(10) >= 8) {
+			Skill s = skills.get(new java.util.Random().nextInt(skills.size()));
+			if (s.canCast(this)) {
+				s.use(this, target);
+			} else {
+				System.out.printf("\n%s tried to cast %s but failed!", getName(), s.getName());
+			}
+		} else {
+			attack(target);
+		}
+	}
+	
+	@Override
+	protected double fleeThreshold() {
+		return 0;
+	}	
+}
+
+

@@ -5,6 +5,7 @@ public abstract class Item {
 	private final String description;
 	private final int price;
 	private static final Random rng = new Random();
+	public abstract void use(Player user);
 	
 		protected Item (String name, String description, int price) {
 			this.name = name;
@@ -20,19 +21,14 @@ public abstract class Item {
 		public int getPrice() {
 			return price;
 		}
-			
-		public abstract void use(Combatant user);
 		
 		public static Item randomLoot() {
 			int roll = rng.nextInt(100);
 			if (roll<40) {
 				return new HealthPotion();
 			}
-			else if (roll<80){
-				return new ManaPotion();
-			}
 			else {
-				return new HealthPotion();
+				return new ManaPotion();
 			}
 		}
 		

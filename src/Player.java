@@ -1,51 +1,54 @@
-public abstract class Player extends Combatant {
+import java.util.Random;
 
-	private int difficulty = 1;
+public abstract class Player extends Combatant {
 	private final Inventory inventory = new Inventory();
-	// abbas start
-	private Weapons meleeWeapon;   // used by Attack
-	private Weapons rangedWeapon;  // used by Shoot
-	// abbas end
+	private Weapon meleeWeapon;
+	private Weapon rangedWeapon;
+	private int gold = 10;
+	private static final Random rng = new Random();
 	protected Player(String name, int maxHP, int maxMP, int damage) {
 		super(name, maxHP, maxMP, damage);
 	}
-
-	public int getDifficulty() {
-		return difficulty;
-	}
-
-	public void setDifficulty(int diff) {
-		this.difficulty = diff;
-	}
-
+	
 	public Inventory getInventory() {
 		return inventory;
 	}
-
-	// abbas start
-	public Weapons getMelee() {
+	
+	public Weapon getMelee() {
 		return meleeWeapon;
 	}
-
-	public Weapons getRanged() {
+	
+	public Weapon getRanged() {
 		return rangedWeapon;
 	}
-
+	
 	public boolean hasRangedWeapon() {
 		return rangedWeapon != null;
 	}
 
-	// The shop still calls setWeapon(); the weapon goes into the slot that matches its type,
-	// so buying a crossbow no longer replaces your sword.
-	public void setWeapon(Weapons weapon) {
+	public void setWeapon(Weapon weapon) {
 		if (weapon.isRanged()) {
 			this.rangedWeapon = weapon;
-		} else {
+		}
+		else {
 			this.meleeWeapon = weapon;
 		}
 	}
-	// abbas end
-
+	
+	public int getGold() {
+		return gold;
+	}
+	
+	public void setGold(int amount) {
+		gold = amount;
+	}
+	
+	public void victoryRegen() {
+		healHP(rng.nextInt(1,11));
+		healMP(rng.nextInt(1,6));
+		
+	}
+	
 	public void pickUp(Item item) {
 		if (item == null) {
 			return;
@@ -56,31 +59,37 @@ public abstract class Player extends Combatant {
 			System.out.printf("\nInventory full. %s was left behind.", item.getName(),getName());
 		}
 	}
-
+	
 	@Override
 	public void takeDMG(int dmg) {
-		super.takeDMG(dmg * difficulty);
+		super.takeDMG(dmg * getDifficulty());
 	}
-
-	// abbas start
-	// Melee damage: base damage + melee weapon (bare fists if none). Used by attack().
+	
 	@Override
 	public int getDamage() {
 		int weaponBonus = 0;
 		if (meleeWeapon != null) {
-			weaponBonus = meleeWeapon.getWeaponPower();
+			weaponBonus = meleeWeapon.getPower();
 		}
 		return super.getDamage() + weaponBonus;
 	}
-	// abbas end
-
-	// abbas start
-	// Ranged attack: base damage + ranged weapon. Callers must check hasRangedWeapon() first.
+	
 	public void shoot(Combatant target) {
-		System.out.printf("\n%s fired the %s!", getName(), rangedWeapon.getWeaponName());
-		// super.getDamage() is the unmodified base damage (no melee weapon bonus)
-		target.takeDMG(rollDamage(super.getDamage() + rangedWeapon.getWeaponPower()));
+		System.out.printf("\n%s fired the %s!", getName(), rangedWeapon.getName());
+		target.takeDMG(rollDamage(super.getDamage() + rangedWeapon.getPower()));
 	}
-	// abbas end
-
+	
+	public void addGold(int amount) {
+		gold += amount;
+	}
+	
+	public boolean spendGold(int amount) {
+		if (amount > gold) {
+			return false;
+		}
+		else {
+			gold -= amount;
+			return true;
+		}
+	}
 }
