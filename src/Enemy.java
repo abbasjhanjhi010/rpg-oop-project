@@ -3,7 +3,7 @@
 import java.util.Random;
 import java.lang.Math;
 
-public class Enemy extends Combatant {
+public abstract class Enemy extends Combatant {
 	
 	private static final Random rng = new Random();
 	private static final int DEFAULT_DROP_CHANCE = 40;
