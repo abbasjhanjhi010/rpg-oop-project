@@ -27,8 +27,11 @@ public class Game {
 				}
 			}
 		}
+		System.out.print("\n\n\nThe world around you starts to go black. You start to lose feelings to your body. Soon you fell limp on the cold dungeon ground..."
+				+ "\nYou feel tired, wanting to close your eyes. Memories of your life starts flashing as you regret stepping foor inside this place."
+				+ "\nBut alas. What's done has been done. You can only hope that your family will be in a better place without you now.");
         System.out.printf("\n\n%s has fallen.", player.getName());
-        System.out.printf("\nGame Over! You have achieved a total of %d victories and defeated %d Goblin Kings on difficulty level %d! Thanks for playing!",
+        System.out.printf("\n\nGame Over! You have achieved a total of %d victories and defeated %d Goblin Kings on difficulty level %d! Thanks for playing!",
                 wins, bossDefeats, Combatant.getDifficulty());				
         input.close();
 	}
