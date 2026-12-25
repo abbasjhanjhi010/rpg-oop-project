@@ -6,12 +6,12 @@ public class GoblinScout extends Enemy {
 	Random rng = new Random();
 	
 	public GoblinScout() {
-		super("Goblin Scout", 16, 0, 6);
+		super("Goblin Scout", 18, 0, 9);
 	}
 	
 	@Override
 	protected int fleeChance() {
-		return 8;
+		return 6;
 	}
 	
 	@Override

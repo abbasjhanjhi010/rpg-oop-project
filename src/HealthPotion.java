@@ -1,7 +1,7 @@
 
 public class HealthPotion extends Item{
 	private static final int AMOUNT = 30;
-	private static final int PRICE = 2;
+	private static final int PRICE = Shop.priceScale(2);
 	
 	public HealthPotion() {
 		super("Health Potion", "Restores " + AMOUNT + "HP" , PRICE);

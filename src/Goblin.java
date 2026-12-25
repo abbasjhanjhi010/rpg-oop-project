@@ -2,6 +2,6 @@
 
 public class Goblin extends Enemy {
 	public Goblin() {
-		super("Goblin", 22, 0, 4);
+		super("Goblin", 30, 0, 4);
 	}
 }

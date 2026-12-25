@@ -4,15 +4,16 @@
 //   Phase 2 (50% HP or below): he charges you. He is too close to shoot, so only melee works.
 public class GoblinKing extends Enemy {
 
-	// Damage you take (before the difficulty multiplier) each time you melee him in phase 1.
+	// Damage you take each time you melee him in phase 1.
 	private static final int wrathDamage = 8;
 
 	// How many times the player has rushed him in melee during phase 1 (used for the hint).
 	private int wrathHits = 0;
 
 	public GoblinKing() {
-		super("Goblin King", 150, 30, 8);
+		super("Goblin King", 150, 75, 10, 100);
 		addSkill(new Fireball());
+		addSkill(new Heal());
 	}
 
 	public boolean rangedPhase() {
@@ -26,7 +27,7 @@ public class GoblinKing extends Enemy {
 		return "PHASE 2: The King is on top of you. Too close to shoot - strike him with Attack (1).";
 	}
 
-	// Called by Game when the player attacks in melee during phase 1.
+	// Called by checkMeleeAtk when the player attacks in melee during phase 1.
 	public void closeCombatWrath(Player player) {
 		System.out.printf("\nYou rush the Goblin King and he lashes out as you close in!");
 		player.takeDMG(wrathDamage);

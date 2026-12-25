@@ -5,7 +5,7 @@ public class GoblinMage extends Enemy {
 	Random rng = new Random();
 	
 	public GoblinMage() {
-		super("Goblin Mage", 18, 30, 2, 50);
+		super("Goblin Mage", 25, 50, 3, 50);
 		addSkill(new Fireball());
 	}
 	
@@ -16,7 +16,7 @@ public class GoblinMage extends Enemy {
 	
 	@Override
 	public double skillMulti() {
-		return 1.3;
+		return 1 + 0.1 * getDifficulty();
 	}
 	
 	@Override
@@ -37,7 +37,7 @@ public class GoblinMage extends Enemy {
 		}
 		
 		if (4 > rng.nextInt(10)) {
-			healMP(rng.nextInt(5,8));
+			healMP(rng.nextInt(8,16));
 		}
 	}
 }

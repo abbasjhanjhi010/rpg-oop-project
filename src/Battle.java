@@ -45,7 +45,7 @@ public class Battle {
 	}
 	
 	private String battleStatus() {
-		return String.format("\n\n\n[ Round %d ]\n[ Turn %d ]\n[ %s | HP: %d/%d | MP: %d/%d ]\t[ %s | HP: %d/%d | MP: %d/%d ]\n", Game.wins + 1,turn,
+		return String.format("\n\n\n[ Round %d ]\n[ Turn %d ]\n[ %s | HP: %d/%d | MP: %d/%d ]\t[ %s | HP: %d/%d | MP: %d/%d ]\n", Game.getRounds(), turn,
 				PLAYER.getName(), PLAYER.getHP(), PLAYER.getMaxHP(), PLAYER.getMP(), PLAYER.getMaxMP(),
 				ENEMY.getName(), ENEMY.getHP(), ENEMY.getMaxHP(), ENEMY.getMP(), ENEMY.getMaxMP());
 	}
@@ -164,13 +164,21 @@ public class Battle {
 	}
 	
 	private void victory() {
-		System.out.printf("\n\nYou killed the %s!" ,ENEMY.getName());
-		System.out.print("\n%s regenerated additional HP and MP!");
+		if (!ENEMY.isBossFight()) {
+			System.out.printf("\n\nYou killed the %s!", ENEMY.getName());
+			int droppedGold = rng.nextInt(1, 6) + Game.getWins();
+			PLAYER.addGold(droppedGold);
+			System.out.printf("\n%s dropped %d gold!", ENEMY.getName(), droppedGold);			
+		}
+		else {
+			System.out.print("\n*** The Goblin King falls! The dungeon grants you additional reward! ***");
+			int droppedGold = rng.nextInt(15, 21) + (5 * Game.getWins());
+			PLAYER.addGold(droppedGold);
+			System.out.printf("\n%s dropped %d gold!", ENEMY.getName(), droppedGold);			
+		}
+		System.out.printf("\n%s regenerated some HP and MP!", PLAYER.getName());
 		PLAYER.victoryRegen();
 		System.out.println();
 		PLAYER.pickUp(ENEMY.dropLoot());
-		int droppedGold = rng.nextInt(1, 6);
-		PLAYER.addGold(droppedGold);
-		System.out.printf("\n%s dropped %d gold!", ENEMY.getName(), droppedGold);
 	}
 }

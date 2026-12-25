@@ -6,12 +6,12 @@ public class GoblinBrute extends Enemy {
 	Random rng = new Random();
 	
 	public GoblinBrute() {
-		super("Goblin Brute", 38, 0, 5, 65);
+		super("Goblin Brute", 45, 0, 7, 65);
 	}
 	
 	@Override
 	protected int fleeChance() {
-		return 4;
+		return 1;
 	}
 	
 	@Override
@@ -21,7 +21,7 @@ public class GoblinBrute extends Enemy {
 	
 	@Override
 	public void attack(Combatant target) {
-		if (40 > rng.nextInt()) {
+		if (40 > rng.nextInt(100)) {
 			System.out.printf("\n%s smashes with overwhleming force!", getName());
 			target.takeDMG(getDamage() * 2);
 		}

@@ -4,15 +4,15 @@ public class Barbarian extends Player{
 	private static final Random rng = new Random();	
 	
 	public Barbarian(String name) {
-		super(name, 120, 30, 11);
+		super(name, 150, 50, 13);
 		addSkill(new Fireball());
 		addSkill(new Heal());
 	}
 	
 	@Override
 	public void victoryRegen() {
-		healHP(rng.nextInt(1,6));
-		healMP(rng.nextInt(5,11));
+		healHP(rng.nextInt(5,16));
+		healMP(rng.nextInt(1,6));
 	}
 	
 	@Override
@@ -22,6 +22,6 @@ public class Barbarian extends Player{
 	
 	@Override
 	public double defMulti() {
-		return 0.7;
+		return 0.8;
 	}
 }

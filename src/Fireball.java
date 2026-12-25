@@ -2,7 +2,7 @@
 public class Fireball extends Skill{
 	
 	public Fireball() {
-		super("Fireball", 10, 18);
+		super("Fireball", 15, 28);
 	}
 	
 	@Override

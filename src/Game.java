@@ -2,37 +2,61 @@ import java.util.Scanner;
 
 public class Game {
 	public static int wins = 0;
+	public static int bossDefeats = 0;
+	public static int rounds = 0;
 	
 	public static void main(String[] args) {
 		Scanner input = new Scanner(System.in);
+		System.out.printf("You find yourself in the outskirts of town, alone in the Great Forest."
+				+ "\nRumour has it that a mysterious dungeon full of treasures lies at the centre of the forest. None has ever returned from that forsaken place. "
+				+ "\nOverwhelmed by endless debt, you decided to head out for the dungeon in hopes of finally getting out of debt."
+				+ "\nKnowing this may be the last time you ever see your family, you quitely headed for the dungeon in the dead of night."
+				+ "\nAfter walking for what felt like ages, you finally see the dungron at daybreak.");
 		Player player = createPlayer(input);
-		
+		System.out.print("\nThe ground shakes as the dungeon door opens. Bracing yourself for the worse, you enter the dungron. "
+				+ "\nThe door slam shuts behind you! You start hearing multiple footstep sound coming from all around you. You fear the worse has come."
+				+ "\nSoon, you find yourself fighting something otherworldly...");
 		while(player.isAlive()) {
+			++rounds;
 			Enemy enemy = Enemy.spawn(wins);
 			Battle battle = new Battle(player, enemy, input);			
-			if(battle.Encounter().equals("victory")) {
+			if (battle.Encounter().equals("victory")) {
 				wins++;
+				if (enemy.isBossFight()) {
+					bossDefeats++;
+				}
 			}
 		}
         System.out.printf("\n\n%s has fallen.", player.getName());
-        System.out.printf("\nGame Over! You have achieved a total of %d victories on %d times difficulty! Thanks for playing!",
-                wins, Combatant.getDifficulty());				
+        System.out.printf("\nGame Over! You have achieved a total of %d victories and defeated %d Goblin Kings on difficulty level %d! Thanks for playing!",
+                wins, bossDefeats, Combatant.getDifficulty());				
         input.close();
+	}
+	
+	public static int getRounds() {
+		return rounds;
+	}
+	
+	public static int getWins() {
+		return wins;
 	}
 	
     private static Player createPlayer(Scanner input) {
     	String name = "";
     	while (name.isBlank()) {
-    		System.out.print("Enter your name: ");
+    		System.out.println("\nA stone sripture greets you. The door may only open for the truthful.");
+    		System.out.println("What is your name?");
     		name = input.nextLine().trim();
     		if (name.isBlank()) {
-    			System.out.print("\nName cannot be blank.");
+    			System.out.print("\nLies! That is not your true name!");
     		}
     	}
     	
     	Player player = null;
     	while(player == null) {
-    		System.out.print("\n1.Adventurer\n2.Mage\n3.Barbarian\n4.Noob\nChoose a class: ");
+    		System.out.print("\nThe stone scripture changes.");
+    		System.out.print("\n1.Adventurer\n2.Mage\n3.Barbarian\n4.Noob");
+    		System.out.println("\nWhat is your class?");    		
     		switch (input.nextLine().trim()) {
     			case "1":
     				player = new Adventurer(name);
@@ -54,12 +78,14 @@ public class Game {
 
 		int diff = 0;
 		while (diff < 1) {
-			System.out.print("\nEnter difficulty multiplier: ");
+			System.out.print("The stone scripture changes, asking one final question.");
+			System.out.print("\nEach level of difficulty increases enemy HP and damage by 30% and shop prices by 20%.");
+			System.out.println("\nChoose your difficulty.");
 			try {
 				diff = Integer.parseInt(input.nextLine().trim());
 			}
 			catch (NumberFormatException e) {
-				System.out.printf("\n%s", e.getMessage());
+				System.out.print("\nPlease enter an integer.");
 			}
 		}
 		Combatant.setDifficulty(diff);

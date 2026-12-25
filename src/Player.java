@@ -6,6 +6,7 @@ public abstract class Player extends Combatant {
 	private Weapon rangedWeapon;
 	private int gold = 10;
 	private static final Random rng = new Random();
+	
 	protected Player(String name, int maxHP, int maxMP, int damage) {
 		super(name, maxHP, maxMP, damage);
 	}
@@ -44,8 +45,8 @@ public abstract class Player extends Combatant {
 	}
 	
 	public void victoryRegen() {
-		healHP(rng.nextInt(1,11));
-		healMP(rng.nextInt(1,6));
+		healHP(rng.nextInt(5,16));
+		healMP(rng.nextInt(5,16));
 		
 	}
 	
@@ -58,11 +59,6 @@ public abstract class Player extends Combatant {
 		}else {
 			System.out.printf("\nInventory full. %s was left behind.", item.getName(),getName());
 		}
-	}
-	
-	@Override
-	public void takeDMG(int dmg) {
-		super.takeDMG(dmg * getDifficulty());
 	}
 	
 	@Override

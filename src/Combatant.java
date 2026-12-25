@@ -24,7 +24,7 @@ public abstract class Combatant {
 	public static void setDifficulty(int diff) {
 		difficulty = diff;
 	}
-
+	
 	public String getName() {
 		return name;
 	}
@@ -88,7 +88,7 @@ public abstract class Combatant {
 	// abbas start
 	// Applies the usual random variation (0.8x - 1.5x) to a base damage value.
 	protected int rollDamage(int baseDamage) {
-		return (int) Math.round(baseDamage * defMulti() * rng.nextDouble(0.8, Math.nextUp(1.5)));
+		return (int) Math.round(baseDamage * rng.nextDouble(0.8, Math.nextUp(1.5)));
 	}
 
 	public void attack(Combatant target) {
@@ -106,6 +106,7 @@ public abstract class Combatant {
 	}
 	
 	public void takeDMG(int damage) {
+		damage = (int) Math.round(damage * defMulti());
 		HP = Math.max(0, HP - damage);
 		System.out.printf("\n%s took %d damage!", getName(), damage);
 	}
@@ -137,4 +138,6 @@ public abstract class Combatant {
 	public boolean isAlive() {
 		return getHP() > 0;
 	}
+	
+
 }

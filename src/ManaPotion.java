@@ -1,7 +1,7 @@
 
 public class ManaPotion extends Item {
 	private static final int AMOUNT = 20;
-	private static final int PRICE = 2;
+	private static final int PRICE = Shop.priceScale(2);
 	
 	public ManaPotion() {
 		super("Mana Potion", "Restores " + AMOUNT + "MP" , PRICE);

@@ -14,12 +14,18 @@ public abstract class Enemy extends Combatant {
 	}
 	
 	protected Enemy(String name, int maxHP, int maxMP, int damage, int dropChance) {
+		maxHP += progressScale(maxHP);
+		damage += progressScale(maxHP);
 		super(name, maxHP, maxMP, damage);
 		this.dropChance = dropChance;
 	}
 	
+	private static int progressScale(int base) {
+		return (int) Math.round(base * 0.3 * (getDifficulty() - 1) + 0.5 * Game.getWins() + 0.02 * (Game.getRounds() - 1));
+	}
+	
 	protected int fleeChance() {
-		return 5;
+		return 3;
 	}
 	
 	protected double fleeThreshold() {
@@ -32,7 +38,7 @@ public abstract class Enemy extends Combatant {
 	
 	public boolean fleeCheck() {
 		if (this.getHP() <= this.getMaxHP() * fleeThreshold()) {
-			if (fleeChance() < rng.nextInt(10)) {
+			if (fleeChance() > rng.nextInt(10)) {
 				return true;
 			}
 		}

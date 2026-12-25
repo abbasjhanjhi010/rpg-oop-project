@@ -11,12 +11,12 @@ public class Shop {
         // abbas start
         // each visit offers one random melee weapon and one random ranged weapon
         Weapon[] meleeStk = {
-        		new Weapon("Iron Sword", 10, 3),
-        		new Weapon("Steel Axe", 15, 4)
+        		new Weapon("Iron Sword", 10, priceScale(18)),
+        		new Weapon("Steel Axe", 15, priceScale(28))
         };
         Weapon[] rangedStk = {
-        		new Ranged("long Bow", 12, 5),
-        		new Ranged("Crossbow", 17, 6)
+        		new Ranged("Long Bow", 12, priceScale(23)),
+        		new Ranged("Crossbow", 17, priceScale(35))
         };
         Weapon meleeOffer = meleeStk[rng.nextInt(meleeStk.length)];
         Weapon rangedOffer = rangedStk[rng.nextInt(rangedStk.length)];
@@ -69,7 +69,7 @@ public class Shop {
                         }
 
                         if (player.getInventory().add(potion)) {
-                            player.setGold(player.getGold() - potionPrice);
+                            player.spendGold(potionPrice);
                             System.out.print("\nPurchased " + potion.getName() + "!\n");
                         } else {
                             System.out.print("\nInventory full!\n");
@@ -129,6 +129,10 @@ public class Shop {
             }
         }
     }
+    
+    public static int priceScale(int basePrice) {
+    	return (int) Math.round(basePrice + (basePrice * 0.2 * (Combatant.getDifficulty() - 1)));
+    }
 
     // abbas start
     private static void buyWeapon(Player player, Weapon weapon) {
@@ -136,7 +140,7 @@ public class Shop {
             System.out.print("\nNot enough gold.\n");
             return;
         }
-        player.setGold(player.getGold() - weapon.getPrice());
+        player.spendGold(weapon.getPrice());
         player.setWeapon(weapon);
         if (weapon.isRanged()) {
             System.out.print("\nRanged weapon equipped! Use 5. Shoot in battle.\n");
