@@ -1,3 +1,4 @@
+//slightly more HP, significantly lesser MP pool, takes 20% less damage from all sources, deals 30% less skill damage
 import java.util.Random;
 
 public class Barbarian extends Player{

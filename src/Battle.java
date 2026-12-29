@@ -4,18 +4,46 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Battle {
+	//Attributes
 	private static final Random rng = new Random();
 	private final Player PLAYER;
 	private final Enemy ENEMY;
 	private Scanner input;
 	private int turn = 1;
 	
+	//Constructor
 	public Battle(Player player, Enemy enemy, Scanner input) {
 		PLAYER = player;
 		ENEMY = enemy;
 		this.input = input;
 	}
 	
+	//Getter/Setter
+	public Scanner getInput() {
+		return input;
+	}
+
+	public void setInput(Scanner input) {
+		this.input = input;
+	}
+
+	public int getTurn() {
+		return turn;
+	}
+
+	public void setTurn(int turn) {
+		this.turn = turn;
+	}
+
+	public Player getPlayer() {
+		return PLAYER;
+	}
+
+	public Enemy getEnemy() {
+		return ENEMY;
+	}
+
+	//Other methods
 	public String Encounter() {
 		System.out.print(ENEMY.spawnIntro());
 		while(true) {

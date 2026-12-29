@@ -1,10 +1,12 @@
 import java.util.Scanner;
 
 public class Game {
+	//Attributes
 	public static int wins = 0;
 	public static int bossDefeats = 0;
 	public static int rounds = 0;
 	
+	//Main method
 	public static void main(String[] args) {
 		Scanner input = new Scanner(System.in);
 		System.out.printf("You find yourself in the outskirts of town, alone in the Great Forest."
@@ -36,14 +38,32 @@ public class Game {
         input.close();
 	}
 	
-	public static int getRounds() {
-		return rounds;
+	//Getter/Setter
+	public static int getBossDefeats() {
+		return bossDefeats;
+	}
+
+	public static void setBossDefeats(int bossDefeats) {
+		Game.bossDefeats = bossDefeats;
 	}
 	
 	public static int getWins() {
 		return wins;
 	}
 	
+	public static void setWins(int wins) {
+		Game.wins = wins;
+	}
+	
+	public static int getRounds() {
+		return rounds;
+	}
+	
+	public static void setRounds(int rounds) {
+		Game.rounds = rounds;
+	}
+
+	//Other methods
     private static Player createPlayer(Scanner input) {
     	String name = "";
     	while (name.isBlank()) {

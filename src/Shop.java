@@ -3,9 +3,11 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Shop {
+	//Attributes
     public static ManaPotion manaPotion = new ManaPotion();
     public static HealthPotion healthPotion = new HealthPotion();
-
+   
+	//Other methods
     public static void openShop(Player player, Scanner input) {
         Random rng = new Random();
         // abbas start

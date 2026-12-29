@@ -1,16 +1,20 @@
 
 public class Weapon extends Item{
+	//Attributes
 	private final int POWER;
 	
+	//Constructor
 	public Weapon(String name, int power, int price) {
 		super(name, "+" + power + " damage", price);
 		this.POWER = power;
 	}
 	
+	//Getter
 	public int getPower() {
 		return POWER;
 	}
-	
+
+	//Other methods
 	public boolean isRanged() {
 		return false;
 	}

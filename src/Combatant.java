@@ -3,12 +3,14 @@ import java.util.Random;
 import java.util.ArrayList;
 
 public abstract class Combatant {
+	//Attributes
 	private static int difficulty;
 	private String name;
 	private int maxHP, maxMP, HP, MP, damage;
 	private ArrayList<Skill> skills = new ArrayList<Skill>();
 	private static final Random rng = new Random();
 	
+	//Constructor
 	protected Combatant(String name, int maxHP, int maxMP, int damage) {
 		setName(name);
 		this.maxHP = maxHP;
@@ -17,14 +19,16 @@ public abstract class Combatant {
 		this.MP = maxMP;
 		this.damage = damage;
 	}
+	
+	//Getter/Setter
 	public static int getDifficulty() {
 		return difficulty;
 	}
-	
-	public static void setDifficulty(int diff) {
-		difficulty = diff;
+
+	public static void setDifficulty(int difficulty) {
+		Combatant.difficulty = difficulty;
 	}
-	
+
 	public String getName() {
 		return name;
 	}
@@ -43,14 +47,6 @@ public abstract class Combatant {
 	public void setMaxHP(int maxHP) {
 		this.maxHP = maxHP;
 	}
-	
-	public int getHP() {
-		return HP;
-	}
-	 
-	public void setHP(int HP) {
-		this.HP = HP;
-	}
 
 	public int getMaxMP() {
 		return maxMP;
@@ -59,31 +55,49 @@ public abstract class Combatant {
 	public void setMaxMP(int maxMP) {
 		this.maxMP = maxMP;
 	}
-	
+
+	public int getHP() {
+		return HP;
+	}
+
+	public void setHP(int hP) {
+		HP = hP;
+	}
+
 	public int getMP() {
 		return MP;
 	}
-	
-	public void setMP(int MP) {
-		this.MP = MP;
+
+	public void setMP(int mP) {
+		MP = mP;
 	}
-	
-	public ArrayList<Skill> getSkills() {
-		return skills;
-	}
-	
-	public void addSkill(Skill s) {
-		skills.add(s);
-	}
-	
+
 	public int getDamage() {
 		return damage;
 	}
 
+	public void setDamage(int damage) {
+		this.damage = damage;
+	}
+
+	public ArrayList<Skill> getSkills() {
+		return skills;
+	}
+
+	public void setSkills(ArrayList<Skill> skills) {
+		this.skills = skills;
+	}
+
+	//toString
 	@Override
 	public String toString() {
 		return getClass().getSimpleName() + " [name= " + name + ", maxHP = " + maxHP + ", maxMP = "  + maxMP + "]";
 	}
+
+	//Other methods
+	public void addSkill(Skill s) {
+		skills.add(s);
+	}	
 	
 	// abbas start
 	// Applies the usual random variation (0.8x - 1.5x) to a base damage value.

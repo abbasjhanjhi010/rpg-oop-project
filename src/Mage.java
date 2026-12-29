@@ -1,3 +1,4 @@
+//significantly less HP, greater MP pool, deals 30% more skill damage
 import java.util.Random;
 
 public class Mage extends Player{

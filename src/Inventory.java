@@ -3,9 +3,20 @@ import java.util.List;
 import java.util.Collections;
 
 public class Inventory {
+	//Attributes
 	public static final int MAX_ITEMS = 8;
 	private final ArrayList<ItemStack> stacks = new ArrayList<ItemStack>();
 	
+	//Getter
+	public List<ItemStack> getStacks() {
+		return Collections.unmodifiableList(stacks);
+	}	
+	
+	public static int getMaxItems() {
+		return MAX_ITEMS;
+	}
+
+	//Other methods
 	public boolean add(Item item) {
 		if (item == null|| getTotalItems()>=MAX_ITEMS) {
 			return false;
@@ -40,10 +51,6 @@ public class Inventory {
 		return stacks.size();
 	}
 	
-	public List<ItemStack> getStacks() {
-		return Collections.unmodifiableList(stacks);
-	}
-	
 	private ItemStack findStack(Item item) {
 		for (ItemStack stack : stacks) {
 			if (stack.getItem().getName().equals(item.getName())) {
@@ -60,5 +67,4 @@ public class Inventory {
 		}
 		return total;
 	}
-	
 }

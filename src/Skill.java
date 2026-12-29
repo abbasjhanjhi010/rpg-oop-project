@@ -1,19 +1,19 @@
 import java.util.Random;
 
 public abstract class Skill {
-	//attributes
+	//Attributes
 	private String name;
 	private int cost, power;
 	private static final Random rng = new Random();
 	
-	//constructor
+	//Constructor
 	public Skill(String name, int cost, int power) {
 		this.name = name;
 		this.cost = cost;
 		this.power = power;
 	}
 
-	//getter / setter
+	//Getter/Setter
 	public String getName() {
 		return name;
 	}
@@ -44,7 +44,7 @@ public abstract class Skill {
 		return "Skill [name=" + name + ", cost=" + cost + ", damage=" + power + "]";
 	}
 
-	//other methods
+	//Other methods
 	public boolean isOffensive() {
 		return true;
 	}

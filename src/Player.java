@@ -1,32 +1,23 @@
 import java.util.Random;
 
 public abstract class Player extends Combatant {
+	//Attributes
 	private final Inventory inventory = new Inventory();
 	private Weapon meleeWeapon;
 	private Weapon rangedWeapon;
 	private int gold = 10;
 	private static final Random rng = new Random();
 	
+	//Constructor
 	protected Player(String name, int maxHP, int maxMP, int damage) {
 		super(name, maxHP, maxMP, damage);
 	}
 	
-	public Inventory getInventory() {
-		return inventory;
-	}
-	
+	//Getter/Setter
 	public Weapon getMelee() {
 		return meleeWeapon;
 	}
 	
-	public Weapon getRanged() {
-		return rangedWeapon;
-	}
-	
-	public boolean hasRangedWeapon() {
-		return rangedWeapon != null;
-	}
-
 	public void setWeapon(Weapon weapon) {
 		if (weapon.isRanged()) {
 			this.rangedWeapon = weapon;
@@ -36,18 +27,30 @@ public abstract class Player extends Combatant {
 		}
 	}
 	
+	public Weapon getRanged() {
+		return rangedWeapon;
+	}
+	
 	public int getGold() {
 		return gold;
 	}
 	
-	public void setGold(int amount) {
-		gold = amount;
+	public void setGold(int gold) {
+		this.gold = gold;
+	}
+	
+	public Inventory getInventory() {
+		return inventory;
+	}	
+	
+	//Other methods
+	public boolean hasRangedWeapon() {
+		return rangedWeapon != null;
 	}
 	
 	public void victoryRegen() {
 		healHP(rng.nextInt(5,16));
 		healMP(rng.nextInt(5,16));
-		
 	}
 	
 	public void pickUp(Item item) {

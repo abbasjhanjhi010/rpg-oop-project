@@ -18,7 +18,7 @@ public class GoblinKing extends Enemy {
 
 	public boolean rangedPhase() {
 		return getHP() * 2 > getMaxHP();
-	}
+	} 
 	@Override
 	public String getPhaseHint() {
 		if (rangedPhase()) {
@@ -112,5 +112,3 @@ public class GoblinKing extends Enemy {
 		return 0;
 	}	
 }
-
-

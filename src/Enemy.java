@@ -1,32 +1,40 @@
-//currently the diff multiplier only affects boss spawn rates and enemy damage, chance it if you want
-
 import java.util.Random;
 import java.lang.Math;
 
 public abstract class Enemy extends Combatant {
-	
+	//Attributes
 	private static final Random rng = new Random();
 	private static final int DEFAULT_DROP_CHANCE = 40;
 	private final int dropChance;
 	
+	//Constructor
 	protected Enemy(String name, int maxHP, int maxMP, int damage) {
 		this(name, maxHP, maxMP, damage, DEFAULT_DROP_CHANCE);
 	}
 	
 	protected Enemy(String name, int maxHP, int maxMP, int damage, int dropChance) {
 		maxHP += progressScale(maxHP);
-		damage += progressScale(maxHP);
+		damage += progressScale(damage);
 		super(name, maxHP, maxMP, damage);
 		this.dropChance = dropChance;
 	}
+	//Getter/Setter
+	public static int getDefaultDropChance() {
+		return DEFAULT_DROP_CHANCE;
+	}
+
+	public int getDropChance() {
+		return dropChance;
+	}
 	
+	//Other methods
 	private static int progressScale(int base) {
-		return (int) Math.round(base * 0.3 * (getDifficulty() - 1) + 0.5 * Game.getWins() + 0.02 * (Game.getRounds() - 1));
+		return (int) Math.round(base * 0.3 * (getDifficulty() - 1) + Game.getWins() + 0.2 * (Game.getRounds() - 1));
 	}
 	
 	protected int fleeChance() {
 		return 3;
-	}
+	}		
 	
 	protected double fleeThreshold() {
 		return 0.3;
