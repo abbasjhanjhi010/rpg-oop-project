@@ -44,4 +44,8 @@ public abstract class Item {
 	public String toString() {
 		return name + " - " + description;
 	}
+	
+    public static int priceScale(int basePrice) {
+    	return (int) Math.round(basePrice + (basePrice * 0.2 * (Combatant.getDifficulty() - 1)));
+    }
 }

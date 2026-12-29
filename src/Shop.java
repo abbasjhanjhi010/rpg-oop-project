@@ -13,12 +13,12 @@ public class Shop {
         // abbas start
         // each visit offers one random melee weapon and one random ranged weapon
         Weapon[] meleeStk = {
-        		new Weapon("Iron Sword", 10, priceScale(18)),
-        		new Weapon("Steel Axe", 15, priceScale(28))
+        		new Weapon("Iron Sword", 10, Item.priceScale(18)),
+        		new Weapon("Steel Axe", 15, Item.priceScale(28))
         };
         Weapon[] rangedStk = {
-        		new Ranged("Long Bow", 12, priceScale(23)),
-        		new Ranged("Crossbow", 17, priceScale(35))
+        		new Ranged("Long Bow", 12, Item.priceScale(23)),
+        		new Ranged("Crossbow", 17, Item.priceScale(35))
         };
         Weapon meleeOffer = meleeStk[rng.nextInt(meleeStk.length)];
         Weapon rangedOffer = rangedStk[rng.nextInt(rangedStk.length)];
@@ -130,10 +130,6 @@ public class Shop {
                 input.nextLine();
             }
         }
-    }
-    
-    public static int priceScale(int basePrice) {
-    	return (int) Math.round(basePrice + (basePrice * 0.2 * (Combatant.getDifficulty() - 1)));
     }
 
     // abbas start

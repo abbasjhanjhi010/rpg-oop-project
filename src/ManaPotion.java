@@ -2,7 +2,7 @@
 public class ManaPotion extends Item {
 	//Attributes
 	private static final int AMOUNT = 20;
-	private static final int PRICE = Shop.priceScale(2);
+	private static final int PRICE = Item.priceScale(2);
 	
 	//Constructor
 	public ManaPotion() {

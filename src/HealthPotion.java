@@ -2,7 +2,7 @@
 public class HealthPotion extends Item{
 	//Attributes
 	private static final int AMOUNT = 30;
-	private static final int PRICE = Shop.priceScale(2);
+	private static final int PRICE = Item.priceScale(2);
 	
 	//Constructor
 	public HealthPotion() {
