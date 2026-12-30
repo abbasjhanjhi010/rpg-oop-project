@@ -90,11 +90,8 @@ public class Game {
     			case "3":
     				player = new Barbarian(name);
     				break;
-    			case "4":
-    				player = new Noob(name);
-    				break;
     			default:
-    				System.out.println("\nEnter 1, 2, 3 only.");
+    				System.out.println("\nOnly 1-3 are valid inputs.");
     				break;
     		}
     	}
