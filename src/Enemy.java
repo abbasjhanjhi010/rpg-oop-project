@@ -97,14 +97,15 @@ public abstract class Enemy extends Combatant {
 			return new GoblinKing();
 		}
 		int roll = rng.nextInt(100);
-		if (roll < 35) {
+		if (roll < 40) {
 			return new Goblin();
-		} else if (roll < 60) {
+		} else if (roll < 65) {
 			return new GoblinScout();
-		} else if (roll < 80) {
+		} else if (roll < 85) {
 			return new GoblinMage();
-		} else if (roll < 93) {
+		} else {
 			return new GoblinBrute();
+		}
 	}
 	
 	public Item dropLoot() {
