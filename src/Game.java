@@ -81,7 +81,7 @@ public class Game {
     	Player player = null;
     	while(player == null) {
     		System.out.print("\nThe stone scripture changes.");
-    		System.out.print("\n1.Adventurer\n2.Mage\n3.Barbarian\n4.Noob");
+    		System.out.print("\n1.Adventurer\n2.Mage\n3.Barbarian");
     		System.out.println("\nWhat is your class?");    		
     		switch (input.nextLine().trim()) {
     			case "1":
@@ -114,12 +114,7 @@ public class Game {
    		 catch (NumberFormatException e) {
         	System.out.println("\nPlease enter a number from 1 to " + maxDifficulty + ".");
   		  }
-		}
-    }
-    catch (NumberFormatException e) { //exception handling for negative numbers
-        System.out.println("\nPlease enter a number from 1 to " + maxDifficulty + ", negative numbers are not accepted.");
-    }
-		}
+		} //ends the while loop here
 		Combatant.setDifficulty(diff);
 		return player;
 	}

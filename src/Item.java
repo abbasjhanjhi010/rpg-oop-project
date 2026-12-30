@@ -27,10 +27,6 @@ public abstract class Item {
 		return price;
 	}
 
-	boolean canUse(PLayer Use){
-
-	} 
-	
 	//Other methods
 	public static Item randomLoot() {
 		int roll = rng.nextInt(100);
