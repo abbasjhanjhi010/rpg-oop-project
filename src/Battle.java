@@ -88,7 +88,7 @@ public class Battle {
 			System.out.println("\nIt's now your turn.");
 			System.out.println("\n1. Attack 2. Skills 3. Items 4. Shop 5. Shoot 6. Escape 7. Idle");
 			System.out.print("Enter action (1-7): ");
-			switch (input.next()) {
+			switch (input.nextLine().trim()) {
 				case "1":
 					ENEMY.checkMeleeAtk(PLAYER);
 					if (PLAYER.isAlive()) {
@@ -147,7 +147,7 @@ public class Battle {
 					i + 1, skills.get(i).getName(), skills.get(i).getPower(), skills.get(i).getCost());
 		}
 		System.out.print("\nChoose a skill: ");
-		int choice = input.nextInt() - 1;
+		int choice = readInt(0, skills.size()) - 1; 
 		if (choice >= 0 && choice < skills.size() && skills.get(choice).canCast(PLAYER)) {
 			String skillBlocked = ENEMY.skillBlockedMessage(skills.get(choice));
 			if (skillBlocked != null) {
@@ -174,7 +174,7 @@ public class Battle {
 			System.out.printf("\n%d. %s",i+1, stacks.get(i));
 		}
 		System.out.print("\n\nSelect an item to use. (0 to return): ");
-		int select = input.nextInt();
+		int select = readInt(0, stacks.size()); 
 		if (select == 0) {
 			System.out.print("\nInventory Closed.");
 			return false;
@@ -194,7 +194,23 @@ public class Battle {
 			return false;
 		}		
 	}
-	
+
+	// loops until the player enters whole num within range
+	private int readInt(int min, int max) {
+    while (true) {
+        try {
+            int value = Integer.parseInt(input.nextLine().trim());
+            if (value >= min && value <= max) {
+                return value;
+            }
+        }
+        catch (NumberFormatException e) {
+            // anything thats not a num will receive error message         
+			}
+        System.out.print("\nEnter a number from " + min + " to " + max + ": ");
+    }
+}
+
 	private void victory() {
 		if (!ENEMY.isBossFight()) {
 			System.out.printf("\n\nYou killed the %s!", ENEMY.getName());

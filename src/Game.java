@@ -99,19 +99,24 @@ public class Game {
     		}
     	}
 
-		final int maxDifficulty = 3;  // helps set an upperbound for the difficulty multiplier, making it parallel to Easy, Medium and Hard difficulties
+		final int maxDifficulty = 3;  // caps the difficulty level at 3, making it parallel to easy, medium and hard settings
 		int diff = 0;
 		while (diff < 1 || diff > maxDifficulty) {
-			System.out.print("The stone scripture changes, asking one final question.");
-			System.out.print("\nEach level of difficulty increases enemy HP and damage by 30% and shop prices by 20%.");
-			System.out.println("\nChoose your difficulty.");
-			try {
-        diff = Integer.parseInt(input.nextLine().trim());
-        if (diff < 1 || diff > maxDifficulty) {
+    		System.out.print("The stone scripture changes, asking one final question.");
+    		System.out.print("\nEach level of difficulty increases enemy HP and damage by 30% and shop prices by 20%.");
+    		System.out.println("\nChoose your difficulty (1-" + maxDifficulty + ").");
+    		try {
+       		 diff = Integer.parseInt(input.nextLine().trim());
+       		 if (diff < 1 || diff > maxDifficulty) {
             System.out.println("\nPlease enter a number from 1 to " + maxDifficulty + ".");
-        }
+        		}
+    			}
+   		 catch (NumberFormatException e) {
+        	System.out.println("\nPlease enter a number from 1 to " + maxDifficulty + ".");
+  		  }
+		}
     }
-    catch (NumberFormatException e) {
+    catch (NumberFormatException e) { //exception handling for negative numbers
         System.out.println("\nPlease enter a number from 1 to " + maxDifficulty + ", negative numbers are not accepted.");
     }
 		}
