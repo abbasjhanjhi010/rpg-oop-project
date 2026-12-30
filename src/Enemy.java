@@ -105,9 +105,6 @@ public abstract class Enemy extends Combatant {
 			return new GoblinMage();
 		} else if (roll < 93) {
 			return new GoblinBrute();
-		} else {
-			return new GoblinLeader();
-		}
 	}
 	
 	public Item dropLoot() {
