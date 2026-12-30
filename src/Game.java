@@ -66,13 +66,16 @@ public class Game {
 	//Other methods
     private static Player createPlayer(Scanner input) {
     	String name = "";
-    	while (name.isBlank()) {
-    		System.out.println("\nA stone sripture greets you. The door may only open for the truthful.");
+    	while (name.isBlank() || name.length() > 25) {
+    		System.out.println("\nA stone scripture greets you. The door may only open for the truthful.");
     		System.out.println("What is your name?");
     		name = input.nextLine().trim();
     		if (name.isBlank()) {
-    			System.out.print("\nLies! That is not your true name!");
+    			System.out.print("\nLies! That is not your true name! (you entered a blank name)");
     		}
+			else if (name.length() > 25) { 
+				System.out.print("\nNah, I don't care about your grandfather, just give me YOUR name. (your name exceeded 25 chracters)");
+			}
     	}
     	
     	Player player = null;
