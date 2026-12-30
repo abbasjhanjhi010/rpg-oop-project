@@ -14,6 +14,14 @@ public class ManaPotion extends Item {
 		return AMOUNT;
 	}
 	
+
+	// replace item version for mana
+	@Override
+	public boolean canUse(Player user) {
+    	// HP can overheal to 120% of max (same cap as healHP).
+    	// true = can heal, false = reached maximum cap limit
+    return user.getMP() < (int) (user.getMaxMP() * 1.2);
+}
 	//Other methods
 	@Override
 	public void use(Player user) {

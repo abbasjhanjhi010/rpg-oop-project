@@ -14,6 +14,15 @@ public class HealthPotion extends Item{
 		return AMOUNT;
 	}
 
+	
+	// replace item version with a hardcap rule for health potions to only exceeed once for health potions
+	@Override
+	public boolean canUse(Player user) {
+    	// HP can overheal to 120% of max (same cap as healHP).
+    	// true = can heal, false = reached maximum cap limit
+    	return user.getHP() < (int) (user.getMaxHP() * 1.2);
+	}
+	
 	//Other methods
 	@Override
 	public void use(Player user) {

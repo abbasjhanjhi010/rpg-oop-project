@@ -26,6 +26,10 @@ public abstract class Item {
 	public int getPrice() {
 		return price;
 	}
+
+	boolean canUse(PLayer Use){
+
+	} 
 	
 	//Other methods
 	public static Item randomLoot() {
@@ -39,7 +43,11 @@ public abstract class Item {
 	}
 	
 	public abstract void use(Player user);	
-	
+			// defaults to true, but gets overridden when a rule is required
+			public boolean canUse(Player user) {
+   	 			return true;
+			}
+			
 	@Override
 	public String toString() {
 		return name + " - " + description;

@@ -181,6 +181,10 @@ public class Battle {
 			
 		} else if(select>=1 && select <= stacks.size()) {
 			Item item = stacks.get(select-1).getItem();
+			if (!item.canUse(PLAYER)) {  
+    			System.out.print("\nYou are already full. " + item.getName() + " was not used.");
+   				 return false;   // terminates early so the item never gets used
+				 }
 			item.use(PLAYER);
 			inv.remove(item);
 			return false;
